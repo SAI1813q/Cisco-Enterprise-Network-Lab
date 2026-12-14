@@ -14,6 +14,81 @@ The repository includes both the initial baseline topology and the completed Pac
 - **Services:** DHCP, DNS, NTP, Syslog and FTP
 - **Wireless:** Wireless LAN Controller (WLC), WLAN/SSID configuration and wireless client configuration evidence
 
+## 🏢 Business scenario
+
+A growing organization operates two offices that need reliable connectivity for employee PCs, IP phones, servers and wireless users. The design uses a hierarchical core–distribution–access model to separate departments and services with VLANs, provide resilient default gateways with HSRP, exchange routes with OSPF, and reduce Layer 2 risks with DHCP snooping, Dynamic ARP Inspection and port security. Centralized DNS, DHCP, NTP and Syslog support day-to-day operations, while ACLs and NAT control traffic at the network edge.
+
+## 🧮 VLAN and IP addressing overview
+
+The VLAN assignments below are taken from the configuration guides and screenshot evidence. VLAN 30 is the Office B server VLAN for SRV1; VLAN 40 is the Office A Wi-Fi VLAN.
+
+| VLAN | Purpose | Office A | Office B |
+|---:|---|:---:|:---:|
+| 10 | PCs | ✓ | ✓ |
+| 20 | Phones | ✓ | ✓ |
+| 30 | Servers (SRV1) | — | ✓ |
+| 40 | Wi-Fi | ✓ | — |
+| 99 | Management | ✓ | ✓ |
+
+**Gateway addressing shown in the HSRP evidence**
+
+| Office | VLAN | HSRP virtual gateway |
+|---|---:|---|
+| A | 10 | 10.1.0.1 |
+| A | 20 | 10.2.0.1 |
+| A | 40 | 10.6.0.1 |
+| A | 99 | 10.0.0.1 |
+| B | 10 | 10.3.0.1 |
+| B | 20 | 10.4.0.1 |
+| B | 30 | 10.5.0.1 |
+| B | 99 | 10.0.0.17 |
+
+**R1 routed interfaces shown in the interface-brief evidence**
+
+| R1 interface | IPv4 address | Role/evidence |
+|---|---|---|
+| GigabitEthernet0/0 | 10.0.0.33 | Internal routed link |
+| GigabitEthernet0/1 | 10.0.0.37 | Internal routed link |
+| GigabitEthernet0/0/0 | 203.0.113.2 (DHCP) | Outside-facing |
+| GigabitEthernet0/1/0 | 203.0.113.6 (DHCP) | Outside-facing |
+| Loopback0 | 10.0.0.76 | Router ID address |
+
+The distribution layer provides the VLAN gateway SVIs; R1 does not host VLAN 10/20/30/40/99 gateway interfaces. The full interface-level details and IPv6 addresses are documented in [Routing and IPv6](Documentation/02-Routing-and-IPv6.md). Addressing shown is the lab's documented Packet Tracer configuration, not a production addressing recommendation.
+
+## 🛡️ Security design decisions
+
+- **DHCP snooping** limits DHCP server messages to trusted interfaces and helps prevent a rogue device from handing out unauthorized default gateways or DNS settings. Client-facing ports remain untrusted; only the legitimate DHCP-server path is trusted.
+- **Dynamic ARP Inspection (DAI)** checks ARP messages against DHCP snooping bindings to reduce ARP spoofing/poisoning on protected VLANs. Static-IP devices require appropriate ARP ACL or static-binding handling.
+- **Port security** limits the number of learned endpoint MAC addresses on selected access ports and can restrict traffic when a violation occurs.
+- **Production hardening:** disable DTP negotiation and configure trunks statically with explicit allowed VLAN lists and a consistent, unused native VLAN. Avoid VTP server/client domain-wide propagation unless there is a deliberate operational requirement; prefer VTP transparent/off (platform-dependent) and manage VLANs explicitly. If VTP is required, use a controlled domain, authentication, version policy and change process.
+- **Credentials in screenshots:** screenshots are intentionally retained unchanged for lab evidence. They may display FTP credentials, an NTP authentication key and wireless security details. These are deliberately visible lab-only values, not production secrets. Treat them as publicly exposed; never reuse them on real systems, and rotate any value reused elsewhere.
+
+## 🎯 Threat-to-control mapping
+
+| Threat / failure mode | Lab control | What it helps prevent |
+|---|---|---|
+| Rogue DHCP server | DHCP snooping | Unauthorized DHCP offers on untrusted access ports |
+| ARP spoofing / poisoning | Dynamic ARP Inspection | Invalid ARP messages that do not match trusted bindings/policy |
+| Unauthorized endpoint or MAC flooding on an access port | Port security | More endpoint MAC addresses than the configured port limit |
+| Layer 2 switching loop | Rapid PVST+ | Looping paths and broadcast storms caused by redundant links |
+| Default-gateway device failure | HSRP | Loss of the VLAN's first-hop gateway when a peer is available |
+| Unwanted inter-subnet traffic | ACLs | Traffic that does not match the explicitly permitted policy |
+| Unencrypted remote device management | SSH | Exposure associated with clear-text remote CLI protocols |
+
+## 🧪 Troubleshooting and fault-injection exercises
+
+The repository currently contains configuration and verification evidence for the working baseline. The scenarios below are reproducible fault-injection exercises to perform in a copy of the Packet Tracer file; they are **test procedures, not claims that these faults have already been injected and captured**. Record the actual before/after CLI output and a screenshot when completing each exercise.
+
+| Injected fault | Expected symptom | Diagnosis | Corrective action / verification |
+|---|---|---|---|
+| Configure different native VLAN IDs on the two ends of a trunk | Native-VLAN mismatch log; unexpected untagged traffic behavior | Compare `show interfaces trunk` and `show interfaces <port> switchport` on both ends | Set the same unused native VLAN on both ends; verify trunk state, allowed VLANs and matching native VLAN |
+| Put an OSPF link in different areas at its two ends | Neighbor adjacency does not form on that link; expected routes are missing | Check `show ip ospf neighbor`, `show ip ospf interface` and `show ip protocols`; compare area, timers, masks and network type | Correct the area assignment on the mismatched interface/network statement; verify adjacency reaches FULL and routes appear |
+| Place a broad deny ACE above a required permit in an extended ACL | Legitimate traffic is dropped despite a later permit | Run `show access-lists`; inspect sequence order, hit counters, ACL direction and interface attachment | Reorder ACEs so specific permits precede broader denies (or use sequence numbers); verify with permitted and denied traffic tests |
+| Mark a client-facing DHCP snooping port trusted | Rogue DHCP offers may be accepted from that port | Inspect `show ip dhcp snooping` and the interface trust state | Remove trust from the endpoint-facing port; trust only the legitimate DHCP-server path; renew a client lease and verify binding |
+| Enable DAI without valid DHCP snooping bindings for dynamic clients | Valid ARP traffic may be dropped | Check `show ip arp inspection`, DHCP snooping bindings and DAI counters/logs | Restore correct DHCP snooping operation/trust path or add appropriate static ARP ACL/bindings; retest ARP and IP connectivity |
+
+**Suggested evidence format for each completed test:** fault introduced → observed symptom/output → command(s) used to isolate the cause → exact configuration correction → successful verification. Save these notes under `Troubleshooting/` and link them here once the tests have actually been run.
+
 ## 🏗️ Network topology
 
 The topology is organized into three logical layers and connects two office environments through a shared core.
@@ -448,6 +523,10 @@ The screenshots are grouped by implementation area and numbered in workflow orde
 ![LLDP Neighbor Discovery](ScreenShots/63-LLDP-Neighbor-Discovery.png)
 
 </details>
+
+## 🧾 Device configuration exports
+
+The Packet Tracer `.pkt` files are included as the authoritative editable lab artifacts. Plain-text running configurations (`.txt`) should be exported from each device in Packet Tracer using `show running-config` and saved under `Device-Configs/<device-name>.txt`. Do not substitute guessed or partial configurations for actual device output. The repository's current screenshot and guide evidence does not provide a complete, unambiguous running configuration for every device, so these exports remain a follow-up capture task.
 
 ## 🧪 Tools used
 
