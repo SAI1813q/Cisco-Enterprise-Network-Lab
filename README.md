@@ -186,7 +186,7 @@ The lab uses Cisco IOS show commands and end-device tests to check configuration
 | NAT translations | `show ip nat translations` |
 | LLDP neighbors | `show lldp neighbors` |
 
-Verification evidence includes CLI outputs for switching, routing, security and services, plus DNS resolution, SSH access, routed communication checks and a wireless-client connectivity test. The wireless client connected to the WLAN and connectivity was verified; however, Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug. Treat the displayed address as a simulator anomaly, not as evidence that the intended Wi-Fi DHCP pool assigned the lease.
+Verification evidence includes CLI outputs for switching, routing, security and services, plus DNS resolution, SSH access and routed communication checks. The topology view shows the wireless client linked to the wireless network by the dotted wireless association line. This documents WLAN association in Packet Tracer, not a ping test or independent end-to-end connectivity test. Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug; do not treat it as a valid lease from the intended Wi-Fi pool.
 
 ## 📂 Packet Tracer files
 
