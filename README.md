@@ -162,7 +162,7 @@ Configured a controller-based wireless setup and checked directly connected neig
 - Wireless LAN Controller setup
 - Dynamic interface configuration
 - WLAN/SSID configuration
-- Wireless client configuration evidence (the displayed client IPv4 address is affected by a Packet Tracer simulator error; successful Wi-Fi DHCP assignment is not claimed)
+- Wireless client association and connectivity verified; Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug, so the displayed address is not treated as a valid lease from the intended Wi-Fi pool
 - LLDP neighbor discovery
 
 ## ✅ Verification
@@ -186,7 +186,7 @@ The lab uses Cisco IOS show commands and end-device tests to check configuration
 | NAT translations | `show ip nat translations` |
 | LLDP neighbors | `show lldp neighbors` |
 
-Verification evidence includes CLI outputs for switching, routing, security and services, plus DNS resolution, SSH access and routed communication checks. The wireless client screenshot documents client-side WLAN settings only; its displayed IPv4 address is affected by a Packet Tracer simulator error, so successful Wi-Fi DHCP assignment and end-to-end wireless connectivity are not claimed.
+Verification evidence includes CLI outputs for switching, routing, security and services, plus DNS resolution, SSH access, routed communication checks and a wireless-client connectivity test. The wireless client connected to the WLAN and connectivity was verified; however, Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug. Treat the displayed address as a simulator anomaly, not as evidence that the intended Wi-Fi DHCP pool assigned the lease.
 
 ## 📂 Packet Tracer files
 
@@ -526,7 +526,7 @@ This project provided hands-on practice in designing a multi-office network, seg
 
 ## 📊 Project status
 
-**Implementation and screenshot documentation uploaded.** The Packet Tracer files and screenshots are included in this repository. The completed lab is treated as tested based on the supplied Packet Tracer evidence. The wireless client addressing anomaly is explicitly documented as a Packet Tracer simulator issue and is not presented as a successful DHCP test.
+**Implementation and screenshot documentation uploaded.** The Packet Tracer files and screenshots are included in this repository. The completed lab is treated as tested based on the supplied Packet Tracer evidence. Wireless client association and connectivity were verified; the displayed client address came from the wrong DHCP pool because of a Packet Tracer simulator bug.
 
 > ⚠️ **Public screenshot note:** Screenshots are retained unchanged as requested and may display lab FTP credentials, an NTP authentication key or wireless security details. Treat these values as exposed and lab-only. Never reuse them on real systems; rotate them if they were reused elsewhere.
 
