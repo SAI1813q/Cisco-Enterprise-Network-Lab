@@ -16,7 +16,7 @@ The WLAN list shows WLAN ID 1, profile name `Wi-Fi`, SSID `Wi-Fi`, enabled statu
 4. Enable the WLAN and configure WPA2-PSK.
 5. Configure the wireless client to use the `Wi-Fi` SSID and the lab's locally configured key.
 
-The wireless client connected to the configured `Wi-Fi` WLAN, and connectivity was verified with a ping test. Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug. The client connection and ping test demonstrate wireless connectivity in the lab, but the displayed address should not be treated as a valid lease from the intended Wi-Fi DHCP pool.
+The Packet Tracer topology view shows the wireless client linked to the wireless network by the dotted wireless association line. This is evidence of the client being associated with the WLAN in the simulator; it is not a ping test or independent end-to-end connectivity test. Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug, so the displayed address should not be treated as a valid lease from the intended Wi-Fi DHCP pool.
 
 The WLAN pre-shared key is not reproduced in this written guide. The public screenshots are retained unchanged as requested, so treat any visible wireless key as exposed and lab-only. Do not reuse it elsewhere.
 
