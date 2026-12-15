@@ -16,7 +16,7 @@ The WLAN list shows WLAN ID 1, profile name `Wi-Fi`, SSID `Wi-Fi`, enabled statu
 4. Enable the WLAN and configure WPA2-PSK.
 5. Configure the wireless client to use the `Wi-Fi` SSID and the lab's locally configured key.
 
-The wireless client screenshot records the client wireless settings and SSID. **The IPv4 address displayed in that screenshot is not evidence of a successful Wi-Fi VLAN DHCP lease.** Packet Tracer displayed an incorrect address because of a simulator error in this lab. Therefore, this screenshot is retained as evidence of the client-side wireless configuration only; it is not used to claim successful DHCP assignment or end-to-end wireless connectivity.
+The wireless client connected to the configured `Wi-Fi` WLAN, and connectivity was verified with a ping test. Packet Tracer displayed an IPv4 address from the wrong DHCP pool because of a simulator bug. The client connection and ping test demonstrate wireless connectivity in the lab, but the displayed address should not be treated as a valid lease from the intended Wi-Fi DHCP pool.
 
 The WLAN pre-shared key is not reproduced in this written guide. The public screenshots are retained unchanged as requested, so treat any visible wireless key as exposed and lab-only. Do not reuse it elsewhere.
 
@@ -25,7 +25,7 @@ The WLAN pre-shared key is not reproduced in this written guide. The public scre
 - [58 – Wireless LAN Controller](../ScreenShots/58-Wireless-LAN-Controller.png)
 - [59 – WLC Interface Configuration](../ScreenShots/59-WLC-Interface-Configuration.png)
 - [60 – WLC WLAN Configuration](../ScreenShots/60-WLC-WLAN-Configuration.png)
-- [61 – Wireless Client Connection](../ScreenShots/61-Wireless-Client-Connection.png) — client wireless settings; displayed IPv4 address affected by a Packet Tracer simulator error.
+- [61 – Wireless Client Connection](../ScreenShots/61-Wireless-Client-Connection.png) — wireless client association; displayed IPv4 address affected by a Packet Tracer simulator error.
 
 ## 🔎 LLDP neighbor discovery
 
