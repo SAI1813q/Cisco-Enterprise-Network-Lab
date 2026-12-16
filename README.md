@@ -512,7 +512,7 @@ The screenshots are grouped by implementation area and numbered in workflow orde
 
 ## 🧾 Device configuration exports
 
-The Packet Tracer `.pkt` files are included as the authoritative editable lab artifacts. Plain-text running configurations (`.txt`) should be exported from each device in Packet Tracer using `show running-config` and saved under `Device-Configs/<device-name>.txt`. Do not substitute guessed or partial configurations for actual device output. The repository's current screenshot and guide evidence does not provide a complete, unambiguous running configuration for every device, so these exports remain a follow-up capture task.
+The Packet Tracer `.pkt` files remain the authoritative editable lab artifacts. The `Running-Config/` folder contains 13 captured plain-text `show running-config` exports: ASW-A1/A2/A3, ASW-B1/B2/B3, DSW-A1/A2, DSW-B1/B2, CSW1/CSW2 and R1. Files use consistent device-based names (for example, [`asw-b2.txt`](Running-Config/asw-b2.txt)). ASW-B2 is included. These are lab exports; do not reuse lab credentials or keys in real environments.
 
 ## 🧪 Tools used
 
