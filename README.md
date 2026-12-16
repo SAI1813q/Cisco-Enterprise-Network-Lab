@@ -512,7 +512,23 @@ The screenshots are grouped by implementation area and numbered in workflow orde
 
 ## 🧾 Device configuration exports
 
-The Packet Tracer `.pkt` files remain the authoritative editable lab artifacts. The `Running-Config/` folder contains 13 captured plain-text `show running-config` exports: ASW-A1/A2/A3, ASW-B1/B2/B3, DSW-A1/A2, DSW-B1/B2, CSW1/CSW2 and R1. Files use consistent device-based names (for example, [`asw-b2.txt`](Running-Config/asw-b2.txt)). ASW-B2 is included. These are lab exports; do not reuse lab credentials or keys in real environments.
+The Packet Tracer `.pkt` files remain the authoritative editable lab artifacts. The `Running-Config/` folder contains 13 captured plain-text `show running-config` exports, one for each configured device. Use the links below to open the individual files. These are lab exports; do not reuse lab credentials or keys in real environments.
+
+| Device | Configuration |
+|---|---|
+| ASW-A1 | [asw-a1.txt](Running-Config/asw-a1.txt) |
+| ASW-A2 | [asw-a2.txt](Running-Config/asw-a2.txt) |
+| ASW-A3 | [asw-a3.txt](Running-Config/asw-a3.txt) |
+| ASW-B1 | [asw-b1.txt](Running-Config/asw-b1.txt) |
+| ASW-B2 | [asw-b2.txt](Running-Config/asw-b2.txt) |
+| ASW-B3 | [asw-b3.txt](Running-Config/asw-b3.txt) |
+| DSW-A1 | [dsw-a1.txt](Running-Config/dsw-a1.txt) |
+| DSW-A2 | [dsw-a2.txt](Running-Config/dsw-a2.txt) |
+| DSW-B1 | [dsw-b1.txt](Running-Config/dsw-b1.txt) |
+| DSW-B2 | [dsw-b2.txt](Running-Config/dsw-b2.txt) |
+| CSW1 | [csw1.txt](Running-Config/csw1.txt) |
+| CSW2 | [csw2.txt](Running-Config/csw2.txt) |
+| R1 | [r1.txt](Running-Config/r1.txt) |
 
 ## 🧪 Tools used
 
